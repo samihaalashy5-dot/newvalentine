@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Silly Hubby 😎💜</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Luckiest+Guy&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #9b59b6; /* deep purple */
+            --accent: #8e44ad; /* lighter purple */
+        }
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #6a0dad, #9b59b6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        .container {
+            text-align: center;
+            padding: 25px;
+            width: 90%;
+            max-width: 700px;
+            background: rgba(50, 0, 50, 0.5);
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(50, 0, 50, 0.5);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 3rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            font-family: 'Comic Neue', cursive;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        button:hover {
+            transform: scale(1.15) rotate(-3deg);
+        }
+
+        #yesBtn {
+            background: #8e44ad;
+            color: #fff;
+        }
+
+        #noBtn {
+            background: #fff;
+            color: var(--primary);
+            position: absolute;
+        }
+
+        #greetYesBtn {
+            background: #9b59b6;
+            color: #fff;
+            font-weight: bold;
+            padding: 15px 30px;
+            margin-top: 20px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+        }
+
+        #warning {
+            color: #d8b6ff;
+            font-weight: bold;
+            margin-top: 10px;
+            animation: shake 0.4s;
+        }
+
+        #congratsMessage {
+            color: #d8b6ff;
+            font-size: 2rem;
+            font-weight: bold;
+            animation: shake 1s infinite;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 22px;
+            pointer-events: none;
+            animation: floatUp 2s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(720deg);
+            }
+        }
+
+        @keyframes shake {
+            0% {
+                transform: translateX(0)
+            }
+
+            25% {
+                transform: translateX(-7px)
+            }
+
+            50% {
+                transform: translateX(7px)
+            }
+
+            75% {
+                transform: translateX(-7px)
+            }
+
+            100% {
+                transform: translateX(0)
+            }
+        }
+
+        .heart-clicker {
+            position: fixed;
+            font-size: 30px;
+            cursor: pointer;
+            animation: float 3s infinite ease-in-out alternate;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg)
+            }
+
+            50% {
+                transform: translateY(-30px) rotate(15deg)
+            }
+
+            100% {
+                transform: translateY(0) rotate(0deg)
+            }
+        }
+
+        /* Greeting page */
+        #greeting h1 {
+            font-size: 3rem;
+            color: #d8b6ff;
+            text-shadow: 2px 2px 15px #8e44ad;
+            animation: bounceIn 1.5s ease forwards;
+        }
+
+        #greeting p {
+            font-size: 1.5rem;
+            margin-top: 20px;
+            color: #fff;
+            opacity: 0;
+            animation: bounceIn 1.5s ease forwards 1s;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.5);
+            }
+
+            60% {
+                transform: translateY(10px) scale(1.1);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Final text */
+        .final-text {
+            font-size: 1.5rem;
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .wrong {
+            animation: shake 0.4s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- GREETING PAGE -->
+    <div id="greeting" class="container">
+        <h1>🎉 Hey Hubby! It's Game Time! 😎💜</h1>
+        <p>
+            🎁 "Surprise! You’re about to enter the hubby challenge! 😏<br>
+            Ready to prove you’re My valentine? 🏆💜"
+        </p>
+        <button id="greetYesBtn">LET'S GO! 🚀</button>
+    </div>
+
+    <!-- STEP 1: Valentine question -->
+    <div id="step1" class="container hidden">
+        <h1>💜 Do you wanna be my forever hubby? 💌😎</h1>
+        <button id="yesBtn">HECK YES! 😍</button>
+        <button id="noBtn">NO WAY 😢</button>
+        <div id="warning" class="hidden">🚨 Whoa! NO button? Try again Mr. hubby 😡</div>
+        <div id="congratsMessage" class="hidden"></div>
+    </div>
+
+    <!-- STEP 2: Heart Catching -->
+    <div id="step2" class="container hidden">
+        <h1>Catch 5 Funky Hearts 💕💜</h1>
+        <p>Hearts: <span id="heartCount">0</span>/5</p>
+    </div>
+
+    <!-- STEP 3: Quiz -->
+    <div id="step3" class="container hidden">
+        <h1 style="font-size:2rem;">💌 Samoha Exam 😎</h1>
+        <div id="funnyMessage" style="color:#d8b6ff;font-weight:bold;margin-bottom:10px;"></div>
+
+        <div class="quiz-step">
+            <p>1) When is my birthday? 🎂</p>
+            <button class="choice-btn" data-correct="true">12/09/2006 🎉</button>
+            <button class="choice-btn">14/02/2004 ❤️</button>
+            <button class="choice-btn">20/05/2004 😜</button>
+        </div>
+
+        <div class="quiz-step hidden">
+            <p>2) What nickname makes me melt? 🥰</p>
+            <button class="choice-btn" data-correct="true">Amurt Albi 🌙</button>
+            <button class="choice-btn">Baby 😘</button>
+            <button class="choice-btn">Princess 👸</button>
+        </div>
+
+        <div class="quiz-step hidden">
+            <p>3) Favorite touch? 🤗</p>
+            <button class="choice-btn" data-correct="true">Hugs 🤗</button>
+            <button class="choice-btn">Holding hands ✋</button>
+            <button class="choice-btn">Kisses 💋</button>
+        </div>
+
+        <div class="quiz-step hidden">
+            <p>4) What makes me feel closest to you? 💕</p>
+            <button class="choice-btn" data-correct="true">Deep talks 🗣️</button>
+            <button class="choice-btn">Shopping 🛍️</button>
+            <button class="choice-btn">Silence 🤫</button>
+        </div>
+
+        <div class="quiz-step hidden">
+            <p>5) What I need most from you? 💖</p>
+            <button class="choice-btn" data-correct="true">Respect & Attention 🙏</button>
+            <button class="choice-btn">Flowers 🌸</button>
+            <button class="choice-btn">Money 💰</button>
+        </div>
+
+        <div class="quiz-step hidden">
+            <p>6) Favorite activity with you? 🎬</p>
+            <button class="choice-btn" data-correct="true">Dancing Under the Rain</button>
+            <button class="choice-btn">Sleeping 😴</button>
+            <button class="choice-btn">Scrolling 📱</button>
+        </div>
+
+        <div class="quiz-step hidden">
+            <p>7) What hurts me most? 😢</p>
+            <button class="choice-btn" data-correct="true">Bite 😡</button>
+            <button class="choice-btn">Rain ☔</button>
+            <button class="choice-btn">Cold weather ❄️</button>
+        </div>
+
+        <div class="quiz-step hidden">
+            <p>8) What do I always want? 💞</p>
+            <button class="choice-btn" data-correct="true">Genuine love & honesty 💖</button>
+            <button class="choice-btn">Control 😒</button>
+            <button class="choice-btn">Jealousy 😤</button>
+        </div>
+
+        <div class="quiz-step hidden">
+            <p>9) If we fight, what do I wish? 😬</p>
+            <button class="choice-btn" data-correct="true">Hug & talk calmly 🤗🗣️</button>
+            <button class="choice-btn">Ignore me 🙄</button>
+            <button class="choice-btn">Stay mad 😡</button>
+        </div>
+
+        <div class="quiz-step hidden">
+            <p>10) What am I to you? 💖</p>
+            <button class="choice-btn" data-correct="true">Your Priority 🏡💜</button>
+            <button class="choice-btn">Your responsibility 😅</button>
+            <button class="choice-btn">Just your wife 😜</button>
+        </div>
+    </div>
+
+    <!-- STEP 4: Final page -->
+    <div id="step4" class="container hidden">
+        <h1>🎊 YOU PASSED MY HUBBY TEST 💍💜</h1>
+        <div class="final-text">
+            You are my joy and my calm 💜<br>
+            My favorite smile, my safe place 😊<br>
+            Every moment with you feels magical ✨<br>
+            I’m so grateful for you, today and always 💕
+        </div>
+    </div>
+
+    <script>
+        const greeting = document.getElementById("greeting");
+        const greetYesBtn = document.getElementById("greetYesBtn");
+        const step1 = document.getElementById("step1");
+        const step2 = document.getElementById("step2");
+        const step3 = document.getElementById("step3");
+        const step4 = document.getElementById("step4");
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const warning = document.getElementById("warning");
+        const congratsMessage = document.getElementById("congratsMessage");
+        const heartCount = document.getElementById("heartCount");
+        const funnyMessage = document.getElementById("funnyMessage");
+
+        let caught = 0;
+        let noTries = 0;
+
+        // GREETING YES BUTTON -> Step 1
+        greetYesBtn.addEventListener("click", () => {
+            greeting.classList.add("hidden");
+            step1.classList.remove("hidden");
+        });
+
+        // NO button fun
+        function moveNo() {
+            noTries++;
+            noBtn.style.left = Math.random() * 80 + "%";
+            noBtn.style.top = Math.random() * 60 + "%";
+            if (noTries >= 2) {
+                warning.classList.remove("hidden");
+            }
+        }
+        noBtn.addEventListener("mouseover", moveNo);
+        noBtn.addEventListener("click", moveNo);
+
+        // YES button -> Step 2
+        yesBtn.addEventListener("click", () => {
+            if (noTries >= 2) {
+                warning.classList.add("hidden");
+                congratsMessage.innerText = "🥳 You’re unstoppable, hubby!!! 🎉";
+                congratsMessage.classList.remove("hidden");
+
+                for (let i = 0; i < 25; i++) {
+                    let f = document.createElement("div");
+                    f.className = "floating-heart";
+                    f.innerText = ["💜", "💖", "💝"][Math.floor(Math.random() * 3)];
+                    f.style.left = 20 + Math.random() * 60 + "%";
+                    f.style.top = 30 + Math.random() * 30 + "%";
+                    congratsMessage.appendChild(f);
+                    setTimeout(() => f.remove(), 2500 + Math.random() * 1000);
+                }
+
+                setTimeout(() => {
+                    step1.classList.add("hidden");
+                    step2.classList.remove("hidden");
+                    spawnHearts();
+                }, 4000);
+            } else {
+                step1.classList.add("hidden");
+                step2.classList.remove("hidden");
+                spawnHearts();
+            }
+        });
+
+        // Heart-catching
+        function spawnHearts() {
+            caught = 0;
+            heartCount.innerText = caught;
+            for (let i = 0; i < 40; i++) {
+                let heart = document.createElement("div");
+                heart.innerHTML = ["💖","💜","💝"][Math.floor(Math.random()*3)];
+                heart.className = "heart-clicker";
+                heart.style.left = Math.random() * 90 + "vw";
+                heart.style.top = Math.random() * 70 + "vh";
+                heart.style.fontSize = (25 + Math.random() * 30) + "px";
+
+                heart.onclick = () => {
+                    heart.remove();
+                    caught++;
+                    heartCount.innerText = caught;
+                    if (caught === 5) {
+                        step2.classList.add("hidden");
+                        step3.classList.remove("hidden");
+                        initQuiz();
+                    }
+                };
+                document.body.appendChild(heart);
+            }
+        }
+
+        // Quiz
+        function initQuiz() {
+            const steps = document.querySelectorAll(".quiz-step");
+            const funnyTexts = ["😏 Wrong move hubby!", "😂 Are you even paying attention?", "😌 Think harder!", "🤨 Not the hubby vibe"];
+            steps.forEach((step, index) => {
+                step.querySelectorAll(".choice-btn").forEach(btn => {
+                    btn.onclick = () => {
+                        if (btn.dataset.correct === "true") {
+                            funnyMessage.innerText = "";
+                            step.classList.add("hidden");
+                            if (index + 1 < steps.length) { steps[index + 1].classList.remove("hidden"); }
+                            else { step3.classList.add("hidden"); step4.classList.remove("hidden"); launchFinale(); }
+                        } else {
+                            btn.classList.add("wrong");
+                            funnyMessage.innerText = funnyTexts[Math.floor(Math.random() * funnyTexts.length)];
+                            setTimeout(() => btn.classList.remove("wrong"), 500);
+                        }
+                    };
+                });
+            });
+        }
+
+        // Finale hearts & sparkles
+        function launchFinale() {
+            for (let i = 0; i < 180; i++) {
+                let h = document.createElement("div");
+                h.innerHTML = ["💖","💜","💝","✨"][Math.floor(Math.random()*4)];
+                h.style.position = "fixed";
+                h.style.left = "50%";
+                h.style.top = "50%";
+                h.style.fontSize = (20 + Math.random() * 30) + "px";
+                h.style.setProperty('--x', (Math.random() - 0.5) * 1500 + "px");
+                h.style.setProperty('--y', (Math.random() - 0.5) * 1500 + "px");
+                h.style.animation = `explode 2s forwards`;
+                document.body.appendChild(h);
+                setTimeout(() => h.remove(), 2000);
+            }
+
+            setInterval(() => {
+                let s = document.createElement("div");
+                s.innerHTML = ["✨","💫","🌟"][Math.floor(Math.random()*3)];
+                s.style.position = "fixed"; s.style.pointerEvents = "none";
+                s.style.left = Math.random() * 100 + "vw";
+                s.style.top = Math.random() * 100 + "vh";
+                s.style.fontSize = (10 + Math.random() * 20) + "px";
+                s.style.transition = "all 3s linear";
+                document.body.appendChild(s);
+                setTimeout(() => { s.style.transform = "translateY(-100vh) rotate(360deg)"; s.style.opacity = 0; }, 50);
+                setTimeout(() => s.remove(), 3000);
+            }, 200);
+        }
+    </script>
+
+</body>
+
+</html>
